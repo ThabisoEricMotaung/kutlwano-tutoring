@@ -29,7 +29,7 @@ export default function Header() {
           />
         </Link>
         <Link
-          href="/contact"
+          href="/contact#book"
           className="font-semibold text-sm bg-primary text-white px-4 md:px-6 py-3 rounded-sm hover:bg-accent transition-colors focus-visible:outline-2 focus-visible:outline-offset-4"
         >
           Book a Lesson

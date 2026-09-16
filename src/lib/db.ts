@@ -253,3 +253,65 @@ export async function getEftAdminSummary(): Promise<AdminEftSummary> {
     verifiedThisMonthTotalMinor: Number(row.verified_this_month_total_minor),
   };
 }
+
+// Lesson requests: a lightweight "please contact me about a lesson" inquiry,
+// separate from festive_purchases - no payment or package involved.
+const LESSON_REQUEST_REFERENCE_CONSTRAINT = "lesson_requests_reference_key";
+const MAX_LESSON_REQUEST_REFERENCE_ATTEMPTS = 5;
+
+function generateLessonRequestReference() {
+  return `WTLR-${randomInt(0, 1_000_000).toString().padStart(6, "0")}`;
+}
+
+function isLessonRequestReferenceCollision(error: unknown) {
+  return (
+    typeof error === "object" &&
+    error !== null &&
+    (error as { code?: string }).code === "23505" &&
+    (error as { constraint?: string }).constraint ===
+      LESSON_REQUEST_REFERENCE_CONSTRAINT
+  );
+}
+
+export async function createLessonRequest(r: {
+  learnerName: string;
+  studentType: "south_africa" | "international";
+  gradeLevel: string;
+  subject: string;
+  learningGoal: string;
+  preferredTimes: string;
+  contactName: string;
+  email: string;
+  phone: string;
+  privacyAcceptedAt: Date;
+}) {
+  for (let attempt = 0; ; attempt++) {
+    const reference = generateLessonRequestReference();
+    try {
+      await db().query(
+        `insert into lesson_requests(reference,learner_name,student_type,grade_level,subject,learning_goal,preferred_times,contact_name,email,phone,privacy_accepted_at,status) values($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11,'new')`,
+        [
+          reference,
+          r.learnerName,
+          r.studentType,
+          r.gradeLevel,
+          r.subject,
+          r.learningGoal,
+          r.preferredTimes,
+          r.contactName,
+          r.email,
+          r.phone,
+          r.privacyAcceptedAt,
+        ],
+      );
+      return reference;
+    } catch (error) {
+      if (
+        isLessonRequestReferenceCollision(error) &&
+        attempt < MAX_LESSON_REQUEST_REFERENCE_ATTEMPTS - 1
+      )
+        continue;
+      throw error;
+    }
+  }
+}

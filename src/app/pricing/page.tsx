@@ -32,7 +32,7 @@ export default function Pricing() {
             <li>— Language coaching</li>
           </ul>
           <Link
-            href="/contact"
+            href="/contact#book"
             className="block text-center font-semibold text-sm px-6 py-3 rounded-sm border-[1.5px] border-primary text-primary hover:bg-primary/5 transition-colors"
           >
             Book a Lesson
@@ -64,7 +64,7 @@ export default function Pricing() {
             <li>— Language coaching</li>
           </ul>
           <Link
-            href="/contact"
+            href="/contact#book"
             className="block text-center font-semibold text-sm px-6 py-3 rounded-sm bg-primary text-white hover:bg-accent transition-colors"
           >
             Book a Lesson

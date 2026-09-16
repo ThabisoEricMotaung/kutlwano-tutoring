@@ -1,4 +1,5 @@
 import Link from "next/link";
+import LessonRequestForm from "@/components/LessonRequestForm";
 import { SITE_DETAILS } from "@/lib/site-details";
 export const metadata = { title: "Contact | WanoTuts" };
 
@@ -41,6 +42,10 @@ export default function Contact() {
           <div className="text-sm text-text">Pretoria, South Africa</div>
         </div>
       </div>
+
+      <section id="book" className="mb-14 scroll-mt-6">
+        <LessonRequestForm />
+      </section>
 
       <div className="border border-line bg-soft rounded-md p-7 text-center text-sm text-text-muted">
         <p>

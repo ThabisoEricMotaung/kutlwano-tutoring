@@ -38,7 +38,7 @@ export default function InternationalStudents() {
         </ul>
       </div>
       <Link
-        href="/contact"
+        href="/contact#book"
         className="inline-block font-semibold text-sm px-6 py-3 rounded-sm bg-primary text-white hover:bg-accent transition-colors"
       >
         Book a Lesson

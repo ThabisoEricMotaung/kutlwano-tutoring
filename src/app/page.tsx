@@ -41,7 +41,7 @@ export default function Home() {
         </p>
         <div className="flex gap-3.5 justify-center flex-wrap mb-11">
           <Link
-            href="/contact"
+            href="/contact#book"
             className="font-semibold text-sm px-6 py-3 rounded-sm bg-primary text-white hover:bg-accent transition-colors"
           >
             Book a Lesson
@@ -183,7 +183,7 @@ export default function Home() {
           Book your first lesson today, or get in touch with any questions.
         </p>
         <Link
-          href="/contact"
+          href="/contact#book"
           className="inline-block font-semibold text-sm px-7 py-3.5 rounded-sm bg-white text-primary hover:bg-soft transition-colors"
         >
           Book a Lesson
