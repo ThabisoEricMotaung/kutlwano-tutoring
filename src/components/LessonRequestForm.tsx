@@ -2,6 +2,10 @@
 import { useState } from "react";
 import Link from "next/link";
 import { FESTIVE_OFFER } from "@/lib/festive-offer";
+import {
+  getSouthAfricanGradeBand,
+  SOUTH_AFRICAN_SUBJECTS,
+} from "@/lib/tuition-subjects";
 
 type FieldErrors = Record<string, string[]>;
 type StudentType = "south_africa" | "international";
@@ -11,7 +15,23 @@ export default function LessonRequestForm() {
     [formError, setFormError] = useState(""),
     [fieldErrors, setFieldErrors] = useState<FieldErrors>({}),
     [reference, setReference] = useState<string | null>(null),
-    [studentType, setStudentType] = useState<StudentType>("south_africa");
+    [studentType, setStudentType] = useState<StudentType>("south_africa"),
+    [gradeLevel, setGradeLevel] = useState(""),
+    [subject, setSubject] = useState("");
+
+  const gradeBand =
+    studentType === "south_africa"
+      ? getSouthAfricanGradeBand(gradeLevel)
+      : null;
+  const availableSubjects =
+    studentType === "international"
+      ? FESTIVE_OFFER.subjects
+      : gradeBand === "grades1To3"
+        ? SOUTH_AFRICAN_SUBJECTS.grades1To3
+        : gradeBand === "grades8To12"
+          ? SOUTH_AFRICAN_SUBJECTS.grades8To12
+          : null;
+  const customSubject = studentType === "south_africa" && gradeBand === "grades4To7";
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -65,9 +85,8 @@ export default function LessonRequestForm() {
           Request a lesson
         </h2>
         <p className="text-sm text-text-muted">
-          Share a few details below and WanoTuts will confirm availability with
-          you directly. Preferred times are requests, not a guaranteed
-          booking.
+          Share a few details below and WanoTuts will follow up about your
+          request. Preferred times are requests, not a guaranteed booking.
         </p>
       </div>
 
@@ -91,7 +110,13 @@ export default function LessonRequestForm() {
             required
             className="field"
             value={studentType}
-            onChange={(e) => setStudentType(e.target.value as StudentType)}
+            onChange={(e) => {
+              const value = e.target.value;
+              if (value === "south_africa" || value === "international") {
+                setStudentType(value);
+                setSubject("");
+              }
+            }}
           >
             <option value="south_africa">South African</option>
             <option value="international">International</option>
@@ -107,21 +132,67 @@ export default function LessonRequestForm() {
             name="gradeLevel"
             required
             maxLength={60}
-            placeholder="e.g. Grade 10"
+            list="lesson-request-grade-levels"
+            placeholder="e.g. Grade 1, Grade 10, or Grade 12"
             className="field"
+            value={gradeLevel}
+            onChange={(e) => {
+              setGradeLevel(e.target.value);
+              setSubject("");
+            }}
             aria-invalid={!!err("gradeLevel")}
             aria-describedby={describedBy("gradeLevel")}
           />
+          <datalist id="lesson-request-grade-levels">
+            {Array.from({ length: 12 }, (_, index) => (
+              <option key={index + 1} value={`Grade ${index + 1}`} />
+            ))}
+          </datalist>
         </FieldWrap>
 
-        <label className="font-medium text-sm">
-          Subject
-          <select name="subject" required className="field">
-            {FESTIVE_OFFER.subjects.map((s) => (
-              <option key={s}>{s}</option>
-            ))}
-          </select>
-        </label>
+        <FieldWrap name="subject" label="Subject" error={err("subject")}>
+          {customSubject ? (
+            <input
+              name="subject"
+              required
+              maxLength={80}
+              placeholder="Enter a subject"
+              className="field"
+              value={subject}
+              onChange={(e) => setSubject(e.target.value)}
+              aria-invalid={!!err("subject")}
+              aria-describedby={describedBy("subject")}
+            />
+          ) : (
+            <select
+              name="subject"
+              required
+              className="field"
+              value={subject}
+              disabled={!availableSubjects}
+              onChange={(e) => setSubject(e.target.value)}
+              aria-invalid={!!err("subject")}
+              aria-describedby={describedBy("subject")}
+            >
+              <option value="">
+                {availableSubjects
+                  ? "Choose a subject"
+                  : "Enter a South African grade from 1 to 12"}
+              </option>
+              {availableSubjects?.map((option) => (
+                <option key={option} value={option}>
+                  {option}
+                </option>
+              ))}
+            </select>
+          )}
+          {customSubject && (
+            <span className="block text-xs text-text-muted font-normal mt-1">
+              All subjects are available for Grades 4–7. Enter one subject per
+              request.
+            </span>
+          )}
+        </FieldWrap>
 
         <FieldWrap
           name="preferredTimes"
@@ -276,14 +347,14 @@ function RequestReceived({ reference }: { reference: string }) {
         Request received
       </p>
       <h2 className="font-display text-2xl font-bold mb-3">
-        Thanks — we&apos;ll confirm availability shortly.
+        Thanks — we&apos;ve received your request.
       </h2>
       <p className="text-text-muted mb-1">
         Your reference is <strong className="text-text">{reference}</strong>.
       </p>
       <p className="text-text-muted">
-        This is a lesson request, not a confirmed booking. WanoTuts will
-        contact you to confirm availability and a lesson time.
+        This is a lesson request, not a scheduled lesson. WanoTuts will contact
+        you about availability and a lesson time.
       </p>
     </div>
   );

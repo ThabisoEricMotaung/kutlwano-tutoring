@@ -48,6 +48,64 @@ describe("POST /api/lesson-requests", () => {
     expect(createLessonRequest).toHaveBeenCalledTimes(1);
   });
 
+  it.each([
+    ["Grade 1", "Life Skills"],
+    ["Grade 6", "History"],
+    ["Grade 12", "Technical Sciences"],
+  ])("accepts a lesson request for %s", async (gradeLevel, subject) => {
+    const response = await POST(
+      makeRequest({ ...validBody, gradeLevel, subject }),
+    );
+
+    expect(response.status).toBe(200);
+    expect(createLessonRequest).toHaveBeenCalledWith(
+      expect.objectContaining({ gradeLevel, subject }),
+    );
+  });
+
+  it("keeps international requests on the existing subject list", async () => {
+    const response = await POST(
+      makeRequest({
+        ...validBody,
+        studentType: "international",
+        gradeLevel: "Year 10",
+        subject: "English",
+      }),
+    );
+
+    expect(response.status).toBe(200);
+  });
+
+  it("rejects international subjects outside the existing subject list", async () => {
+    const response = await POST(
+      makeRequest({
+        ...validBody,
+        studentType: "international",
+        gradeLevel: "Year 10",
+        subject: "History",
+      }),
+    );
+    const json = await response.json();
+
+    expect(response.status).toBe(400);
+    expect(json.fields.subject).toBeDefined();
+  });
+
+  it.each([
+    ["Grade 2", "Physical Sciences"],
+    ["Grade 10", "Life Skills"],
+    ["Grade 13", "Mathematics"],
+  ])("rejects a subject or grade outside the offering for %s", async (gradeLevel, subject) => {
+    const response = await POST(
+      makeRequest({ ...validBody, gradeLevel, subject }),
+    );
+    const json = await response.json();
+
+    expect(response.status).toBe(400);
+    expect(json.fields.subject ?? json.fields.gradeLevel).toBeDefined();
+    expect(createLessonRequest).not.toHaveBeenCalled();
+  });
+
   it("normalises optional learningGoal to an empty string when omitted", async () => {
     const { learningGoal, ...rest } = validBody;
     void learningGoal;

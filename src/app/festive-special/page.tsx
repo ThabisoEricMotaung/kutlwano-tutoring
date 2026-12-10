@@ -103,8 +103,8 @@ export default function FestiveSpecial() {
             </h2>
             <p className="text-text-muted leading-relaxed">
               Kutlwano offers personalised lessons for international students
-              and South African Grade 8–11 learners. She is based in Pretoria
-              and works with students locally and internationally.
+              and South African learners in Grades 1–12. She is based in
+              Pretoria and works with students locally and internationally.
             </p>
             <Link
               href="/about"

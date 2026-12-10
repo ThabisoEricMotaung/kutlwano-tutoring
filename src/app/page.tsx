@@ -1,6 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
 import { FEATURED_SPECIAL } from "@/lib/specials";
+import { SA_TUITION_PRICING } from "@/lib/tuition-pricing";
+import { SOUTH_AFRICAN_SUBJECTS } from "@/lib/tuition-subjects";
 
 const SERVICES = [
   {
@@ -35,9 +37,8 @@ export default function Home() {
           Learning that finally makes sense, one lesson at a time.
         </h1>
         <p className="text-[17px] leading-relaxed text-text-muted max-w-xl mx-auto mb-9">
-          Personalised tutoring in English, Afrikaans, Mathematics and the
-          Sciences — for international students and South African learners in
-          Grade 8–11.
+          Personalised one-on-one tutoring for international students and
+          South African learners in Grades 1–12.
         </p>
         <div className="flex gap-3.5 justify-center flex-wrap mb-11">
           <Link
@@ -55,7 +56,7 @@ export default function Home() {
         </div>
 
         {/* Pricing tracks */}
-        <div className="flex flex-col sm:flex-row gap-5 max-w-2xl mx-auto text-left">
+        <div className="grid gap-5 max-w-6xl mx-auto text-left sm:grid-cols-2 xl:grid-cols-4">
           <div className="flex-1 bg-bg border border-line rounded-md p-6">
             <div className="text-[11px] font-bold tracking-[0.1em] uppercase text-accent mb-2">
               International
@@ -70,14 +71,35 @@ export default function Home() {
           </div>
           <div className="flex-1 bg-bg border border-line rounded-md p-6">
             <div className="text-[11px] font-bold tracking-[0.1em] uppercase text-accent mb-2">
-              South Africa · Grade 8–11
+              South Africa · Grades 1–3
             </div>
             <div className="font-display font-bold text-[26px] mb-1">
-              R500/subject
+              R{SA_TUITION_PRICING.grades1To3}/month
             </div>
             <p className="text-[13px] text-text-muted leading-relaxed">
-              Per month. English, Afrikaans, Maths, Technical Maths, Technical
-              Science, Natural Science &amp; Physical Sciences.
+              All four subjects: {SOUTH_AFRICAN_SUBJECTS.grades1To3.join(", ")}.
+            </p>
+          </div>
+          <div className="flex-1 bg-bg border border-line rounded-md p-6">
+            <div className="text-[11px] font-bold tracking-[0.1em] uppercase text-accent mb-2">
+              South Africa · Grades 4–7
+            </div>
+            <div className="font-display font-bold text-[26px] mb-1">
+              R{SA_TUITION_PRICING.grades4To12}/subject
+            </div>
+            <p className="text-[13px] text-text-muted leading-relaxed">
+              Per month. All subjects.
+            </p>
+          </div>
+          <div className="flex-1 bg-bg border border-line rounded-md p-6">
+            <div className="text-[11px] font-bold tracking-[0.1em] uppercase text-accent mb-2">
+              South Africa · Grades 8–12
+            </div>
+            <div className="font-display font-bold text-[26px] mb-1">
+              R{SA_TUITION_PRICING.grades4To12}/subject
+            </div>
+            <p className="text-[13px] text-text-muted leading-relaxed">
+              Per month. {SOUTH_AFRICAN_SUBJECTS.grades8To12.join(", ")}.
             </p>
           </div>
         </div>
@@ -161,8 +183,8 @@ export default function Home() {
             </h2>
             <p className="text-text-muted leading-relaxed mb-5">
               Kutlwano Sehume offers one-on-one lessons for international
-              students and South African Grade 8–11 learners. She is based in
-              Pretoria and works with students locally and internationally.
+              students and South African learners in Grades 1–12. She is based
+              in Pretoria and works with students locally and internationally.
             </p>
             <Link
               href="/about"

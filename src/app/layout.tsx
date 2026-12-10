@@ -19,7 +19,7 @@ const inter = Inter({
 export const metadata: Metadata = {
   title: "WanoTuts | One-on-One Tutoring",
   description:
-    "WanoTuts by Kutlwano Tutoring offers personalised one-on-one lessons in English, Afrikaans, Mathematics and the Sciences.",
+    "WanoTuts by Kutlwano Tutoring offers personalised one-on-one tutoring for South African learners in Grades 1–12 and international students.",
   icons: { icon: "/Images/wanotuts-mark.svg" },
 };
 

@@ -30,7 +30,7 @@ export default function Footer() {
               <Link href="/international-students">International Students</Link>
             </li>
             <li>
-              <Link href="/sa-students">SA Students (Grade 8–11)</Link>
+              <Link href="/sa-students">SA Students (Grades 1–12)</Link>
             </li>
             <li>
               <Link href="/pricing">Pricing</Link>

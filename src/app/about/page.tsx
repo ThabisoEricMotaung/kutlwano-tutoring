@@ -4,7 +4,7 @@ import Image from "next/image";
 export const metadata: Metadata = {
   title: "About Kutlwano Sehume | WanoTuts",
   description:
-    "Meet Kutlwano Sehume, the Pretoria-based tutor behind WanoTuts and personalised one-on-one lessons.",
+    "Meet Kutlwano Sehume, the Pretoria-based tutor behind WanoTuts, offering personalised lessons for South African learners in Grades 1–12 and international students.",
 };
 
 export default function About() {
@@ -34,7 +34,8 @@ export default function About() {
                 I offer one-on-one lessons built around the way each student
                 actually learns — not a one-size-fits-all curriculum. Whether
                 you&apos;re an international student working on English fluency,
-                or a Grade 8–11 learner in South Africa preparing for exams,
+                or a learner in Grades 1–12 in South Africa preparing for
+                exams,
                 every session is personalised to where you are and where you
                 want to go.
               </p>
