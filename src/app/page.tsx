@@ -1,5 +1,8 @@
 import Link from "next/link";
 import Image from "next/image";
+import { connection } from "next/server";
+import EnrolmentCampaign from "@/components/EnrolmentCampaign";
+import { isEnrolmentCampaignActive } from "@/lib/enrolment-campaign";
 import { FEATURED_SPECIAL } from "@/lib/specials";
 import { SA_TUITION_PRICING } from "@/lib/tuition-pricing";
 import { SOUTH_AFRICAN_SUBJECTS } from "@/lib/tuition-subjects";
@@ -23,8 +26,10 @@ const SERVICES = [
   },
 ];
 
-export default function Home() {
+export default async function Home() {
+  await connection();
   const special = FEATURED_SPECIAL;
+  const showEnrolmentCampaign = isEnrolmentCampaignActive();
 
   return (
     <>
@@ -104,6 +109,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {showEnrolmentCampaign && <EnrolmentCampaign />}
 
       {special && (
         <section className="border-y border-line bg-soft px-6 py-7">
